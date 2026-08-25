@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const expertise = [
   {
@@ -88,7 +89,19 @@ export default function Home() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "dark" ? "#071311" : "#f4f5ed",
+    );
   }, [theme]);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      const updateTheme = window.requestAnimationFrame(() => setTheme(savedTheme));
+      return () => window.cancelAnimationFrame(updateTheme);
+    }
+  }, []);
 
   const visibleProjects = projectFilter === "all"
     ? projects
@@ -115,7 +128,11 @@ export default function Home() {
               className="theme-toggle"
               type="button"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={() => {
+                const nextTheme = theme === "dark" ? "light" : "dark";
+                window.localStorage.setItem("portfolio-theme", nextTheme);
+                setTheme(nextTheme);
+              }}
             >
               <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
             </button>
@@ -148,7 +165,7 @@ export default function Home() {
           <div className="hero-grid" aria-hidden="true"></div>
           <div className="container portfolio-container position-relative">
             <div className="row align-items-end min-vh-100 hero-row">
-              <div className="col-xl-8 col-lg-9">
+              <div className="col-xl-8 col-lg-8">
                 <div className="availability-pill reveal-in">
                   <span></span> Laravel backend developer · Lahore / Remote
                 </div>
@@ -165,9 +182,19 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="col-xl-4 d-none d-xl-block">
+              <div className="col-xl-4 col-lg-4 d-none d-lg-block">
                 <aside className="hero-aside reveal-in delay-3" aria-label="Career snapshot">
-                  <div className="monogram" aria-hidden="true">MY</div>
+                  <div className="profile-photo-frame">
+                    <Image
+                      className="profile-photo"
+                      src="/assets/images/mudassar-yasin.jpeg"
+                      alt="Mudassar Yasin, Laravel backend developer"
+                      width="717"
+                      height="1373"
+                      sizes="(min-width: 992px) 300px, 0px"
+                      priority
+                    />
+                  </div>
                   <div className="snapshot-row"><span>Experience</span><strong>2+ years</strong></div>
                   <div className="snapshot-row"><span>Current focus</span><strong>Fintech systems</strong></div>
                   <div className="snapshot-row"><span>Core stack</span><strong>Laravel · MySQL</strong></div>

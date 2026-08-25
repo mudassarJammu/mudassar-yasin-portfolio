@@ -15,6 +15,10 @@
     const isDark = root.dataset.theme === "dark";
     themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
     themeToggle.querySelector("span").textContent = isDark ? "☼" : "◐";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      isDark ? "#071311" : "#f4f5ed"
+    );
   };
 
   syncThemeButton();

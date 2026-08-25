@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 test("renders production portfolio metadata and content", async () => {
@@ -31,5 +32,22 @@ test("renders production portfolio metadata and content", async () => {
   assert.match(html, /<meta(?=[^>]*property=["']og:image["'])(?=[^>]*content=["'][^"']*\/og\.png["'])[^>]*>/i);
   assert.match(html, /I build Laravel systems that are/i);
   assert.match(html, /Paysavo Fintech Platform/i);
+  assert.match(html, /mudassar-yasin\.jpeg/i);
   assert.doesNotMatch(html, /codex-preview/i);
+});
+
+test("keeps the Vercel static portfolio theme and profile asset in sync", async () => {
+  const staticRoot = new URL("../static-portfolio/", import.meta.url);
+  const [html, css, image] = await Promise.all([
+    readFile(new URL("index.html", staticRoot), "utf8"),
+    readFile(new URL("assets/css/style.css", staticRoot), "utf8"),
+    stat(new URL("assets/images/mudassar-yasin.jpeg", staticRoot)),
+  ]);
+
+  assert.match(html, /class=["']profile-photo["']/i);
+  assert.match(html, /assets\/images\/mudassar-yasin\.jpeg/i);
+  assert.match(css, /html\[data-theme=["']light["']\]/i);
+  assert.match(css, /--surface:\s*#ffffff/i);
+  assert.match(css, /\.display-title\s*\{[^}]*5\.55vw/is);
+  assert.ok(image.size > 0);
 });
