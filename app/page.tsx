@@ -164,27 +164,34 @@ export default function Home() {
         <section className="hero-section" id="home">
           <div className="hero-grid" aria-hidden="true"></div>
           <div className="container portfolio-container position-relative">
-            <div className="row align-items-end min-vh-100 hero-row">
-              <div className="col-xl-8 col-lg-8">
+            <div className="row align-items-center min-vh-100 hero-row g-5">
+              <div className="col-xl-7 col-lg-7">
                 <div className="availability-pill reveal-in">
                   <span></span> Laravel backend developer · Lahore / Remote
                 </div>
-                <p className="eyebrow reveal-in delay-1">Fintech · SaaS · API Integrations</p>
+                <p className="eyebrow reveal-in delay-1">Mudassar Yasin · Product-focused backend developer</p>
                 <h1 className="display-title reveal-in delay-2">
-                  I build Laravel systems that are <em>clear, secure</em> and ready to scale.
+                  Laravel engineering for <em>fintech</em> and SaaS products.
                 </h1>
                 <p className="hero-copy reveal-in delay-3">
-                  I&apos;m Mudassar Yasin, a PHP/Laravel developer with 2+ years of experience delivering fintech, multi-tenant SaaS, CRM and booking platforms across user and administrative workflows.
+                  I design and deliver secure backend systems, API integrations and operational workflows for payments, KYC, currency exchange and multi-tenant products.
                 </p>
                 <div className="hero-cta reveal-in delay-4">
-                  <a className="btn btn-accent" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-                  <a className="text-link" href="mailto:proofficebro@gmail.com">proofficebro@gmail.com <span aria-hidden="true">↗</span></a>
+                  <a className="btn btn-accent" href="#work">View selected work <span aria-hidden="true">↘</span></a>
+                  <a className="text-link" href="/Mudassar-Yasin-CV.pdf" target="_blank">Download CV <span aria-hidden="true">↗</span></a>
+                </div>
+                <div className="hero-network reveal-in delay-4" aria-label="Professional contact links">
+                  <span>Connect</span>
+                  <a href="https://www.linkedin.com/in/mudassar-fareedi-b24b44280/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                  <a href="https://wa.me/923039871758" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+                  <a href="mailto:proofficebro@gmail.com">Email ↗</a>
                 </div>
               </div>
 
-              <div className="col-xl-4 col-lg-4 d-none d-lg-block">
-                <aside className="hero-aside reveal-in delay-3" aria-label="Career snapshot">
-                  <div className="profile-photo-frame">
+              <div className="col-xl-4 offset-xl-1 col-lg-5">
+                <aside className="profile-showcase reveal-in delay-3" aria-label="Mudassar Yasin profile">
+                  <div className="profile-backdrop" aria-hidden="true"></div>
+                  <div className="profile-visual">
                     <Image
                       className="profile-photo"
                       src="/assets/images/mudassar-yasin.jpeg"
@@ -194,11 +201,12 @@ export default function Home() {
                       sizes="(min-width: 992px) 300px, 0px"
                       priority
                     />
+                    <div className="experience-chip"><strong>2+</strong><span>Years building<br/>digital products</span></div>
                   </div>
-                  <div className="snapshot-row"><span>Experience</span><strong>2+ years</strong></div>
-                  <div className="snapshot-row"><span>Current focus</span><strong>Fintech systems</strong></div>
-                  <div className="snapshot-row"><span>Core stack</span><strong>Laravel · MySQL</strong></div>
-                  <div className="status-line"><i></i> Building at Paysavo</div>
+                  <div className="profile-identity">
+                    <div><span>Laravel Backend Developer</span><h2>Mudassar Yasin</h2><p>Lahore, Pakistan · Remote</p></div>
+                    <div className="profile-status"><i></i> Open to opportunities</div>
+                  </div>
                 </aside>
               </div>
             </div>
@@ -414,16 +422,19 @@ export default function Home() {
             <p className="section-kicker section-kicker-light">Contact / 07</p>
             <h2>Have a Laravel challenge?<br/><em>Let&apos;s build it well.</em></h2>
             <p className="contact-copy">Open to discussing Laravel backend, fintech integration and SaaS product opportunities.</p>
-            <div className="contact-actions">
-              <a className="btn btn-accent contact-button" href="mailto:proofficebro@gmail.com">Start a conversation <span>↗</span></a>
-              <button type="button" className="copy-button" onClick={copyEmail}>{copied ? "Email copied" : "Copy email"}</button>
+            <div className="contact-channel-grid">
+              <a className="contact-channel contact-channel-primary" href="mailto:proofficebro@gmail.com"><span>01 / Email</span><strong>proofficebro@gmail.com</strong><small>Discuss a role or project</small><i>↗</i></a>
+              <a className="contact-channel" href="https://wa.me/923039871758" target="_blank" rel="noreferrer"><span>02 / WhatsApp</span><strong>+92 303 9871758</strong><small>Start a direct conversation</small><i>↗</i></a>
+              <a className="contact-channel" href="https://www.linkedin.com/in/mudassar-fareedi-b24b44280/" target="_blank" rel="noreferrer"><span>03 / LinkedIn</span><strong>Connect professionally</strong><small>View profile and experience</small><i>↗</i></a>
             </div>
+            <button type="button" className="copy-button contact-copy-button" onClick={copyEmail}>{copied ? "Email copied" : "Copy email address"}</button>
 
             <div className="contact-footer">
               <div className="footer-brand"><span>MY</span><p>Mudassar Yasin<br/><small>Laravel Backend Developer</small></p></div>
               <div className="footer-links">
                 <a href="https://github.com/mudassarJammu" target="_blank" rel="noreferrer">GitHub ↗</a>
-                <a href="tel:+923039871758">+92 303 9871758</a>
+                <a href="https://www.linkedin.com/in/mudassar-fareedi-b24b44280/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                <a href="https://wa.me/923039871758" target="_blank" rel="noreferrer">WhatsApp ↗</a>
                 <a href="/Mudassar-Yasin-CV.pdf" target="_blank">Download CV ↗</a>
                 <a href="/Mudassar-Yasin-Portfolio-Preview.pdf" target="_blank">Portfolio PDF ↗</a>
                 <a href="/Mudassar-Yasin-Portfolio-Static.zip">Source ZIP ↓</a>

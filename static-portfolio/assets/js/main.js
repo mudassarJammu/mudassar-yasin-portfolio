@@ -62,7 +62,7 @@
     try {
       await navigator.clipboard.writeText("proofficebro@gmail.com");
       copyButton.textContent = "Email copied";
-      window.setTimeout(() => { copyButton.textContent = "Copy email"; }, 1800);
+      window.setTimeout(() => { copyButton.textContent = "Copy email address"; }, 1800);
     } catch {
       window.location.href = "mailto:proofficebro@gmail.com";
     }

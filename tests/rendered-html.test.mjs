@@ -30,9 +30,11 @@ test("renders production portfolio metadata and content", async () => {
   const html = await response.text();
   assert.match(html, /<title>Mudassar Yasin \| Laravel Backend Developer<\/title>/i);
   assert.match(html, /<meta(?=[^>]*property=["']og:image["'])(?=[^>]*content=["'][^"']*\/og\.png["'])[^>]*>/i);
-  assert.match(html, /I build Laravel systems that are/i);
+  assert.match(html, /Laravel engineering for/i);
   assert.match(html, /Paysavo Fintech Platform/i);
   assert.match(html, /mudassar-yasin\.jpeg/i);
+  assert.match(html, /linkedin\.com\/in\/mudassar-fareedi-b24b44280/i);
+  assert.match(html, /wa\.me\/923039871758/i);
   assert.doesNotMatch(html, /codex-preview/i);
 });
 
@@ -45,9 +47,12 @@ test("keeps the Vercel static portfolio theme and profile asset in sync", async 
   ]);
 
   assert.match(html, /class=["']profile-photo["']/i);
+  assert.match(html, /class=["']profile-showcase/i);
   assert.match(html, /assets\/images\/mudassar-yasin\.jpeg/i);
+  assert.match(html, /linkedin\.com\/in\/mudassar-fareedi-b24b44280/i);
+  assert.match(html, /wa\.me\/923039871758/i);
   assert.match(css, /html\[data-theme=["']light["']\]/i);
   assert.match(css, /--surface:\s*#ffffff/i);
-  assert.match(css, /\.display-title\s*\{[^}]*5\.55vw/is);
+  assert.match(css, /\.display-title\s*\{[^}]*4\.65vw/is);
   assert.ok(image.size > 0);
 });
