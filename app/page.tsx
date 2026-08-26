@@ -419,15 +419,27 @@ export default function Home() {
         <section className="contact-section" id="contact">
           <div className="contact-grid" aria-hidden="true"></div>
           <div className="container portfolio-container position-relative">
-            <p className="section-kicker section-kicker-light">Contact / 07</p>
-            <h2>Have a Laravel challenge?<br/><em>Let&apos;s build it well.</em></h2>
-            <p className="contact-copy">Open to discussing Laravel backend, fintech integration and SaaS product opportunities.</p>
-            <div className="contact-channel-grid">
-              <a className="contact-channel contact-channel-primary" href="mailto:proofficebro@gmail.com"><span>01 / Email</span><strong>proofficebro@gmail.com</strong><small>Discuss a role or project</small><i>↗</i></a>
-              <a className="contact-channel" href="https://wa.me/923039871758" target="_blank" rel="noreferrer"><span>02 / WhatsApp</span><strong>+92 303 9871758</strong><small>Start a direct conversation</small><i>↗</i></a>
-              <a className="contact-channel" href="https://www.linkedin.com/in/mudassar-fareedi-b24b44280/" target="_blank" rel="noreferrer"><span>03 / LinkedIn</span><strong>Connect professionally</strong><small>View profile and experience</small><i>↗</i></a>
+            <div className="row g-5 align-items-start contact-layout">
+              <div className="col-lg-6">
+                <p className="section-kicker section-kicker-light">Contact / 07</p>
+                <h2>Let&apos;s talk about<br/><em>what you&apos;re building.</em></h2>
+                <p className="contact-copy">For Laravel backend roles, fintech integrations or SaaS product work, send a short brief and I&apos;ll respond directly.</p>
+                <a className="contact-primary-action" href="mailto:proofficebro@gmail.com">
+                  <span><small>Start a conversation</small><strong>proofficebro@gmail.com</strong></span>
+                  <i aria-hidden="true">↗</i>
+                </a>
+                <p className="contact-availability"><i aria-hidden="true"></i>Based in Lahore · Available for remote collaboration</p>
+              </div>
+              <div className="col-lg-5 offset-lg-1">
+                <p className="contact-directory-title">Direct channels</p>
+                <nav className="contact-directory" aria-label="Professional contact details">
+                  <a className="contact-directory-row" href="mailto:proofficebro@gmail.com"><span>Email</span><strong>proofficebro@gmail.com</strong><i aria-hidden="true">↗</i></a>
+                  <a className="contact-directory-row" href="https://www.linkedin.com/in/mudassar-fareedi-b24b44280/" target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>Mudassar Fareedi</strong><i aria-hidden="true">↗</i></a>
+                  <a className="contact-directory-row" href="https://wa.me/923039871758" target="_blank" rel="noreferrer"><span>WhatsApp</span><strong>+92 303 9871758</strong><i aria-hidden="true">↗</i></a>
+                </nav>
+                <button type="button" className="copy-button contact-copy-button" onClick={copyEmail}>{copied ? "Email copied" : "Copy email address"}</button>
+              </div>
             </div>
-            <button type="button" className="copy-button contact-copy-button" onClick={copyEmail}>{copied ? "Email copied" : "Copy email address"}</button>
 
             <div className="contact-footer">
               <div className="footer-brand"><span>MY</span><p>Mudassar Yasin<br/><small>Laravel Backend Developer</small></p></div>

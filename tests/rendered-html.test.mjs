@@ -35,6 +35,8 @@ test("renders production portfolio metadata and content", async () => {
   assert.match(html, /mudassar-yasin\.jpeg/i);
   assert.match(html, /linkedin\.com\/in\/mudassar-fareedi-b24b44280/i);
   assert.match(html, /wa\.me\/923039871758/i);
+  assert.match(html, /class=["']contact-directory["']/i);
+  assert.doesNotMatch(html, /contact-channel-grid/i);
   assert.doesNotMatch(html, /codex-preview/i);
 });
 
@@ -51,6 +53,8 @@ test("keeps the Vercel static portfolio theme and profile asset in sync", async 
   assert.match(html, /assets\/images\/mudassar-yasin\.jpeg/i);
   assert.match(html, /linkedin\.com\/in\/mudassar-fareedi-b24b44280/i);
   assert.match(html, /wa\.me\/923039871758/i);
+  assert.match(html, /class=["']contact-directory["']/i);
+  assert.doesNotMatch(html, /contact-channel-grid/i);
   assert.match(css, /html\[data-theme=["']light["']\]/i);
   assert.match(css, /--surface:\s*#ffffff/i);
   assert.match(css, /\.display-title\s*\{[^}]*4\.65vw/is);
