@@ -91,7 +91,7 @@ export default function Home() {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       "content",
-      theme === "dark" ? "#071311" : "#f4f5ed",
+      theme === "dark" ? "#0c1220" : "#f5f1e8",
     );
   }, [theme]);
 
@@ -201,10 +201,10 @@ export default function Home() {
                       sizes="(min-width: 992px) 300px, 0px"
                       priority
                     />
-                    <div className="experience-chip"><strong>2+</strong><span>Years building<br/>digital products</span></div>
                   </div>
                   <div className="profile-identity">
-                    <div><span>Laravel Backend Developer</span><h2>Mudassar Yasin</h2><p>Lahore, Pakistan · Remote</p></div>
+                    <div className="profile-identity-main"><span>Laravel Backend Developer</span><h2>Mudassar Yasin</h2><p>Lahore, Pakistan · Remote</p></div>
+                    <div className="profile-experience"><strong>2+</strong><span>Years of<br/>experience</span></div>
                     <div className="profile-status"><i></i> Open to opportunities</div>
                   </div>
                 </aside>

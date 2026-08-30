@@ -17,7 +17,7 @@
     themeToggle.querySelector("span").textContent = isDark ? "☼" : "◐";
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       "content",
-      isDark ? "#071311" : "#f4f5ed"
+      isDark ? "#0c1220" : "#f5f1e8"
     );
   };
 
